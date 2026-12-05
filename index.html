@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkInYourSpace — Privacy-First Android Focus Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Neuton:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <meta name="description" content="WorkInYourSpace is a privacy-first, offline Android launcher and focus protection system with app locks, notification filtering, and timed emergency access." />
+  <meta name="theme-color" content="#141218" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("wiys-theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link label-large">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </span>
+        <span class="title-medium">WorkInYourSpace</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features" class="label-large">Features</a>
+        <a href="#permissions" class="label-large">Privacy &amp; Permissions</a>
+        <a href="#pricing" class="label-large">Pro License</a>
+        <a href="#privacy" class="label-large">Policies</a>
+        <a href="#contact" class="label-large">Contact</a>
+      </nav>
+
+      <button type="button" id="themeToggle" class="theme-btn label-medium">
+        <span id="themeLabel">Light Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="tonal-chip label-medium">
+            <span>Woiys Studio</span>
+            <span>•</span>
+            <span>Android 8.0+ (API 26+)</span>
+          </div>
+          <h1 class="display-large">Reclaim Your Home Screen with Offline Focus Workspaces</h1>
+          <p class="body-large hero-subtitle">
+            WorkInYourSpace is a modern, privacy-first Android launcher and focus protection system. Isolate your work, study, and personal apps into dedicated workspaces enforced by real-time app locks, notification filtering, and intentional exit friction.
+          </p>
+          <div class="hero-actions">
+            <a href="#pricing" class="btn-primary label-large">Get Founding Supporter Pro — $4.99</a>
+            <a href="#features" class="btn-tonal label-large">Explore Architecture</a>
+          </div>
+          <div class="trust-strip">
+            <span class="trust-pill body-small"><span class="trust-dot"></span>Zero INTERNET Permission</span>
+            <span class="trust-pill body-small"><span class="trust-dot"></span>100% Local Room Storage</span>
+            <span class="trust-pill body-small"><span class="trust-dot"></span>One-Time Lifetime License</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Technical Overview">
+          <div class="hero-card-header">
+            <span class="title-medium">System Architecture</span>
+            <span class="status-badge label-small">Offline-First</span>
+          </div>
+          <ul class="spec-list body-medium">
+            <li class="spec-item">
+              <span class="spec-key">UI &amp; Design</span>
+              <span class="spec-val">Jetpack Compose • Material 3</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-key">Focus Enforcement</span>
+              <span class="spec-val">SessionLock (Timebox &amp; Mindful)</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-key">Detection Engine</span>
+              <span class="spec-val">200ms Active / 1000ms Idle Polling</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-key">Emergency Access</span>
+              <span class="spec-val">3-Min Draggable Overlay Pill</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-key">Data Portability</span>
+              <span class="spec-val">Local JSON Backup &amp; Restore</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-key">Network Footprint</span>
+              <span class="spec-val">0 Bytes (No Internet Permission)</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="section-header">
+        <span class="section-eyebrow label-small">Core Capabilities</span>
+        <h2 class="display-medium">Built to Eliminate Impulse Distractions</h2>
+        <p class="body-large">
+          Instead of stripping away native Android widgets or usability, WorkInYourSpace lets you switch between full-featured home layouts and strict, distraction-blocked focus environments.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="m3-card">
+          <div class="m3-card-top">
+            <h3 class="headline-medium">Focus Protection &amp; SessionLock</h3>
+            <span class="tag-pill label-small">Core Engine</span>
+          </div>
+          <ul>
+            <li><strong>Deep Work Mode (Timebox Lock):</strong> Custom scroll-wheel timer (<code>00:00</code> to <code>23:59</code>) with quick chips (<code>+5m</code>, <code>+15m</code>, <code>+30m</code>, <code>+1h</code>). Disables editing, widget drawers, and workspace switching until time expires.</li>
+            <li><strong>Mindful Mode (Cognitive Check):</strong> Requires deliberate friction to deactivate. Free users type a custom exit phrase; Pro unlocks 4 rotating interactive focus challenges:</li>
+          </ul>
+          <div class="game-chips">
+            <span class="game-chip label-medium">1. Bubble Pop (1 → 5)</span>
+            <span class="game-chip label-medium">2. Catch Stars</span>
+            <span class="game-chip label-medium">3. Color Match</span>
+            <span class="game-chip label-medium">4. Defuse Bomb</span>
+          </div>
+        </article>
+
+        <article class="m3-card">
+          <div class="m3-card-top">
+            <h3 class="headline-medium">Emergency Peek Pass System</h3>
+            <span class="tag-pill-tertiary label-small">Overlay Timer</span>
+          </div>
+          <p class="body-medium">
+            Need an OTP, banking approval, or urgent message from a blocked app without breaking your entire focus session?
+          </p>
+          <ul>
+            <li><strong>3-Minute Temporary Pass:</strong> Grants controlled access to a single blacklisted app during an active lock.</li>
+            <li><strong>Movable Floating Countdown Pill:</strong> Renders a live <code>03:00</code> timer over other apps with full drag repositioning and tap-to-return support.</li>
+            <li><strong>Automatic Eviction:</strong> At <code>00:00</code>, the pass revokes immediately, the pill hides, and you are redirected back to your workspace.</li>
+          </ul>
+        </article>
+
+        <article class="m3-card">
+          <div class="m3-card-top">
+            <h3 class="headline-medium">Real-Time App &amp; Notification Blocker</h3>
+            <span class="tag-pill label-small">Adaptive Service</span>
+          </div>
+          <ul>
+            <li><strong>Multi-Event App Detection:</strong> Uses <code>UsageStatsManager</code> with a 2-second rolling cursor to catch direct launches, recents switching, and external deep links instantly.</li>
+            <li><strong>Smart Adaptive Battery Polling:</strong> Polls every <code>200ms</code> during active focus locks and backs off to <code>1000ms</code> idle sleep when unlocked.</li>
+            <li><strong>Dynamic OS &amp; Notification Filtering:</strong> Auto-permits Dialer, Camera, SMS, Browsers, File Pickers, and Share Sheets while silencing notifications from blacklisted apps.</li>
+          </ul>
+        </article>
+
+        <article class="m3-card">
+          <div class="m3-card-top">
+            <h3 class="headline-medium">Custom Workspaces &amp; Backup</h3>
+            <span class="tag-pill-tertiary label-small">Launcher UX</span>
+          </div>
+          <ul>
+            <li><strong>Infinite Carousel Switcher:</strong> Smooth live workspace previews with one-tap creation, renaming, cloning, deletion, and default workspace assignment.</li>
+            <li><strong>Freeform Grid Home:</strong> Supports app shortcuts, resizable native Android widgets, drag-to-combine folders, and long-press drag reordering with haptic feedback.</li>
+            <li><strong>Gradient Studio &amp; JSON Portability:</strong> Craft custom multi-stop vertical gradients locally and export or restore full configurations via JSON files.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="permissions">
+      <div class="section-header">
+        <span class="section-eyebrow label-small">Transparency &amp; Security</span>
+        <h2 class="display-medium">Strict On-Device Permissions Only</h2>
+        <p class="body-large">
+          WorkInYourSpace omits the Android <code>INTERNET</code> permission from its manifest. All three required system permissions operate 100% locally on your phone.
+        </p>
+      </div>
+
+      <div class="perm-grid">
+        <div class="perm-card">
+          <h3 class="title-large">1. Usage Access</h3>
+          <span class="perm-code">PACKAGE_USAGE_STATS</span>
+          <p class="body-medium">
+            Detects foreground app launches and deep-link switches in real time so blacklisted apps are intercepted immediately during active focus locks.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <h3 class="title-large">2. Notification Listener</h3>
+          <span class="perm-code">BIND_NOTIFICATION_LISTENER_SERVICE</span>
+          <p class="body-medium">
+            Intercepts and silences distracting alerts from apps excluded from your active workspace without reading or transmitting message content externally.
+          </p>
+        </div>
+
+        <div class="perm-card">
+          <h3 class="title-large">3. Display Over Other Apps</h3>
+          <span class="perm-code">SYSTEM_ALERT_WINDOW</span>
+          <p class="body-medium">
+            Renders the movable 3-minute floating Emergency Peek countdown pill above temporary apps and enforces automatic redirection when time runs out.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-header">
+        <span class="section-eyebrow label-small">Pricing &amp; Licensing</span>
+        <h2 class="display-medium">One-Time Lifetime Upgrade. Zero Subscriptions.</h2>
+        <p class="body-large">
+          Start free with core focus locks and up to 3 workspaces, or unlock every Pro capability permanently with an offline cryptographic license key.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="tier-card">
+          <div>
+            <span class="label-small tier-kicker">Standard Edition</span>
+            <h3 class="headline-large tier-title">WorkInYourSpace Free</h3>
+            <div class="price-row">
+              <span class="price-amount free-price">$0</span>
+              <span class="body-medium muted-text">forever</span>
+            </div>
+            <ul class="tier-list body-medium">
+              <li><span class="check-mark">✓</span><span>Up to 3 isolated focus workspaces</span></li>
+              <li><span class="check-mark">✓</span><span>Deep Work Mode (Timebox Lock)</span></li>
+              <li><span class="check-mark">✓</span><span>Mindful Mode with custom exit phrase</span></li>
+              <li><span class="check-mark">✓</span><span>Real-time app &amp; notification blocker</span></li>
+              <li><span class="check-mark">✓</span><span>Native widgets, folders &amp; JSON backup/restore</span></li>
+            </ul>
+          </div>
+          <p class="body-small muted-text">
+            Includes full offline privacy and zero ads.
+          </p>
+        </div>
+
+        <div class="tier-card pro">
+          <div>
+            <span class="tag-pill label-small">Founding Supporter Pass</span>
+            <h3 class="headline-large tier-title-pro">WorkInYourSpace Pro</h3>
+            <div class="price-row">
+              <span class="price-amount">$4.99 USD</span>
+              <span class="body-medium muted-text">one-time lifetime license</span>
+            </div>
+            <ul class="tier-list body-medium">
+              <li><span class="check-mark">✓</span><span><strong>Unlimited Workspaces:</strong> Create unlimited custom environments beyond the 3-workspace limit</span></li>
+              <li><span class="check-mark">✓</span><span><strong>One-Tap Workspace Cloning:</strong> Duplicate existing grids, folders, and whitelists instantly</span></li>
+              <li><span class="check-mark">✓</span><span><strong>4 Shuffled Cognitive Mini-Games:</strong> Bubble Pop, Catch Stars, Color Match, and Defuse Bomb exit checks</span></li>
+              <li><span class="check-mark">✓</span><span><strong>Configurable Emergency Peeks:</strong> Customize 1 to 3 time-limited peeks per locked session</span></li>
+              <li><span class="check-mark">✓</span><span><strong>Custom Gradient Creator:</strong> Build, name, and save custom vertical gradient wallpapers</span></li>
+            </ul>
+          </div>
+
+          <div class="fulfillment-note body-medium">
+            <strong>Digital License Delivery:</strong> WorkInYourSpace Pro is a one-time digital software license with no recurring billing. After checkout, your unique offline license key is emailed to the address entered at checkout within 24 hours to activate Pro directly inside the app.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="section-header">
+        <span class="section-eyebrow label-small">Legal &amp; Compliance</span>
+        <h2 class="display-medium">Policies &amp; Buyer Protection</h2>
+        <p class="body-large">
+          Clear terms governing data privacy, offline software licensing, and refunds for WorkInYourSpace.
+        </p>
+      </div>
+
+      <div class="policy-stack">
+        <article class="policy-card">
+          <h3 class="headline-medium">Privacy Policy</h3>
+          <p class="policy-meta label-medium">Effective Date: December 5, 2026</p>
+
+          <h4 class="title-small">1. Strictly Offline Application Architecture</h4>
+          <p class="body-medium">
+            WorkInYourSpace is designed as a zero-network Android launcher and does not declare the <code>INTERNET</code> permission in its Android manifest. All workspace configurations, installed application lists, active session timers, blocked notification events, and custom gradient presets are stored locally on your device using Android Room and local preferences. No telemetry, analytics, or personal usage logs are transmitted to Woiys Studio or any third party.
+          </p>
+
+          <h4 class="title-small">2. Payment &amp; License Fulfillment Data</h4>
+          <p class="body-medium">
+            When you purchase a WorkInYourSpace Pro lifetime license through our authorized payment processors (Dodo Payments or Razorpay), we receive your email address, name, and order reference solely to generate and deliver your offline Pro license key and respond to support requests. We never sell, rent, or use customer email addresses for unsolicited marketing.
+          </p>
+
+          <h4 class="title-small">3. User-Controlled JSON Backups</h4>
+          <p class="body-medium">
+            When you export a JSON backup using the built-in Backup &amp; Restore tool, the file is written exclusively to the local storage directory you select on your device.
+          </p>
+        </article>
+
+        <article id="terms" class="policy-card">
+          <h3 class="headline-medium">Terms of Service</h3>
+          <p class="policy-meta label-medium">Effective Date: December 5, 2026</p>
+          <ul class="body-medium">
+            <li><strong>License Grant:</strong> Purchasing WorkInYourSpace Pro grants you a personal, non-exclusive, non-transferable, lifetime license to unlock Pro features on your personal Android devices.</li>
+            <li><strong>Electronic Fulfillment:</strong> WorkInYourSpace Pro is a digital software license. Upon payment capture, your offline activation key is sent electronically to the email address provided during checkout.</li>
+            <li><strong>Permitted Use:</strong> You agree not to resell, redistribute, or publicly publish your personal license key or attempt to bypass the offline signature verification mechanism.</li>
+            <li><strong>Device Responsibility:</strong> The software is provided "as is" without warranties of any kind. Users are responsible for configuring workspace whitelists and emergency peek settings appropriately for their personal and emergency communication needs.</li>
+          </ul>
+        </article>
+
+        <article id="refunds" class="policy-card">
+          <h3 class="headline-medium">Refund &amp; Cancellation Policy</h3>
+          <p class="policy-meta label-medium">Effective Date: December 5, 2026</p>
+          <ul class="body-medium">
+            <li><strong>7-Day Technical Refund Guarantee:</strong> If WorkInYourSpace Pro fails to activate or does not operate properly on your Android device (Android 8.0+), email <a href="mailto:woiys.dev@gmail.com" class="inline-link">woiys.dev@gmail.com</a> within <strong>7 days</strong> of purchase with your order ID for a full refund.</li>
+            <li><strong>Digital Goods Policy:</strong> Because Pro license keys are permanent offline cryptographic tokens, refunds are not issued after 7 days or for change-of-mind requests once a valid key has been delivered and activated.</li>
+            <li><strong>Processing Timeline:</strong> Approved refunds are initiated within 2 business days and settle back to your original payment method within 5 to 7 business days depending on your bank or card issuer.</li>
+            <li><strong>No Recurring Charges:</strong> WorkInYourSpace Pro is a one-time purchase; there are no recurring subscriptions to cancel.</li>
+          </ul>
+        </article>
+
+        <article id="contact" class="policy-card">
+          <h3 class="headline-medium">Contact &amp; Developer Information</h3>
+          <p class="body-medium">
+            For license key delivery assistance, refund requests, or technical support, reach out directly:
+          </p>
+          <div class="contact-box body-medium">
+            <div class="contact-item">
+              <span class="label-small">Publisher &amp; Developer</span>
+              <strong>Woiys Studio (Amith Aravind Pai)</strong>
+            </div>
+            <div class="contact-item">
+              <span class="label-small">Support Email</span>
+              <a href="mailto:woiys.dev@gmail.com" class="inline-link"><strong>woiys.dev@gmail.com</strong></a>
+            </div>
+            <div class="contact-item">
+              <span class="label-small">Registered Location</span>
+              <strong>Bengaluru, Karnataka, India</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner body-small">
+      <div>&copy; 2026 Woiys Studio • WorkInYourSpace. Released under the MIT License.</div>
+      <div class="footer-links">
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#refunds">Refund Policy</a>
+        <a href="mailto:woiys.dev@gmail.com">woiys.dev@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function syncLabel() {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        themeLabel.textContent = isDark ? "Light Theme" : "Dark Theme";
+        toggleBtn.setAttribute("aria-label", "Switch to " + (isDark ? "light" : "dark") + " color scheme");
+      }
+
+      syncLabel();
+
+      toggleBtn.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("wiys-theme", next); } catch (e) {}
+        syncLabel();
+      });
+    })();
+  </script>
+</body>
+</html>
