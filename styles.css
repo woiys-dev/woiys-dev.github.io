@@ -213,7 +213,7 @@ body {
 }
 
 .topbar-inner {
-  max-width: 1040px;
+  max-width: auto;
   margin: 0 auto;
   padding: 0.85rem 1.25rem;
   display: flex;
