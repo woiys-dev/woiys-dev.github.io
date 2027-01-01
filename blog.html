@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release Notes — WorkInYourSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Neuton:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <meta name="description" content="Release notes and bug fixes for every WorkInYourSpace release." />
+  <meta name="theme-color" content="#141218" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("wiys-theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand">
+          <img class="brand-icon" src="logo.jpeg" alt="WorkInYourSpace logo" width="32" height="32" />
+          <span class="title-medium">WorkInYourSpace</span>
+        </a>
+        <nav class="nav-links" aria-label="Page">
+          <a href="index.html" class="label-large">← Back to home</a>
+        </nav>
+      </div>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Switch to light color scheme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notes">
+      <div class="section-header">
+        <span class="section-eyebrow label-small">Updates</span>
+        <h1 class="display-medium">Release Notes</h1>
+        <p class="body-large">Changes and bug fixes for each WorkInYourSpace release.</p>
+      </div>
+
+      <p id="release-status" class="body-medium muted-text">Loading releases…</p>
+      <div id="release-list" class="release-grid"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner body-small">
+      <div>&copy; 2026 Woiys Studio • WorkInYourSpace. Released under the MIT License.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/woiys-dev/woiys-releases/releases" target="_blank" rel="noopener">All releases on GitHub</a>
+        <a href="mailto:woiys.dev@gmail.com">woiys.dev@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var REPO = "woiys-dev/woiys-releases";
+      var list = document.getElementById("release-list");
+      var status = document.getElementById("release-status");
+
+      fetch("https://api.github.com/repos/" + REPO + "/releases", {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (releases) {
+          var visible = releases.filter(function (r) { return !r.draft; });
+          if (!visible.length) {
+            status.textContent = "No releases yet.";
+            return;
+          }
+          status.remove();
+          visible.forEach(function (r) { list.appendChild(card(r)); });
+        })
+        .catch(function () {
+          status.innerHTML = 'Could not load releases. <a href="https://github.com/' + REPO + '/releases" target="_blank" rel="noopener">View them on GitHub</a>.';
+        });
+
+      function excerpt(md) {
+        if (!md) return "No release notes.";
+        var plain = md.replace(/[#*_`>]/g, "").trim();
+        return plain.length > 280 ? plain.slice(0, 280).trimEnd() + "…" : plain;
+      }
+
+      function card(r) {
+        var el = document.createElement("article");
+        el.className = "release-card";
+
+        var meta = document.createElement("p");
+        meta.className = "label-small muted-text";
+        var date = new Date(r.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        meta.textContent = (r.prerelease ? "Pre-release · " : "") + r.tag_name + " · " + date;
+
+        var title = document.createElement("h3");
+        title.className = "headline-medium";
+        title.textContent = r.name || r.tag_name;
+
+        var notes = document.createElement("p");
+        notes.className = "body-medium muted-text";
+        notes.textContent = excerpt(r.body);
+
+        var links = document.createElement("div");
+        links.className = "release-links";
+
+        var read = document.createElement("a");
+        read.className = "inline-link body-medium";
+        read.href = r.html_url;
+        read.target = "_blank";
+        read.rel = "noopener";
+        read.textContent = "Read full release notes";
+
+        var reviews = document.createElement("a");
+        reviews.className = "inline-link body-medium";
+        reviews.href = "review.html?tag=" + encodeURIComponent(r.tag_name);
+        reviews.textContent = "Reviews";
+
+        links.append(read, reviews);
+        el.append(meta, title, notes, links);
+        return el;
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      function sync() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " color scheme");
+      }
+      sync();
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("wiys-theme", next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>

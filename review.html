@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews — WorkInYourSpace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Neuton:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <meta name="description" content="Reviews for a WorkInYourSpace release." />
+  <meta name="theme-color" content="#141218" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("wiys-theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand">
+          <img class="brand-icon" src="logo.jpeg" alt="WorkInYourSpace logo" width="32" height="32" />
+          <span class="title-medium">WorkInYourSpace</span>
+        </a>
+        <nav class="nav-links" aria-label="Page">
+          <a href="blog.html" class="label-large">← Back to release notes</a>
+        </nav>
+      </div>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Switch to light color scheme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="notes">
+      <div class="section-header">
+        <span class="section-eyebrow label-small">Reviews</span>
+        <h1 id="review-title" class="display-medium">Reviews</h1>
+        <p class="body-large">Sign in with GitHub to leave a review for this release.</p>
+      </div>
+      <div id="giscus-container"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-inner body-small">
+      <div>&copy; 2026 Woiys Studio • WorkInYourSpace. Released under the MIT License.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="blog.html">Release Notes</a>
+        <a href="mailto:woiys.dev@gmail.com">woiys.dev@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var tag = params.get("tag");
+      var heading = document.getElementById("review-title");
+      var box = document.getElementById("giscus-container");
+
+      if (!tag || !/^[A-Za-z0-9._-]{1,50}$/.test(tag)) {
+        heading.textContent = "Release not found";
+        box.innerHTML = '<p class="body-medium muted-text">Open reviews from the <a href="blog.html" class="inline-link">release notes page</a>.</p>';
+        return;
+      }
+
+      heading.textContent = "Reviews for " + tag;
+      document.title = "Reviews for " + tag + " — WorkInYourSpace";
+
+      var s = document.createElement("script");
+      s.src = "https://giscus.app/client.js";
+      s.setAttribute("data-repo", "woiys-dev/woiys-dev.github.io");
+      s.setAttribute("data-repo-id", "R_kgDOWIMEtQ");
+      s.setAttribute("data-category", "General");
+      s.setAttribute("data-category-id", "DIC_kwDOWIMEtc4DO7OT");
+      s.setAttribute("data-mapping", "specific");
+      s.setAttribute("data-term", "Review " + tag);
+      s.setAttribute("data-strict", "1");
+      s.setAttribute("data-reactions-enabled", "1");
+      s.setAttribute("data-emit-metadata", "0");
+      s.setAttribute("data-input-position", "bottom");
+      s.setAttribute("data-theme", "preferred_color_scheme");
+      s.setAttribute("data-lang", "en");
+      s.setAttribute("crossorigin", "anonymous");
+      s.async = true;
+      box.appendChild(s);
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      function sync() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        btn.setAttribute("aria-label", "Switch to " + (dark ? "light" : "dark") + " color scheme");
+      }
+      sync();
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("wiys-theme", next); } catch (e) {}
+        sync();
+        var frame = document.querySelector("iframe.giscus-frame");
+        if (frame) {
+          frame.contentWindow.postMessage({ giscus: { setConfig: { theme: next } } }, "https://giscus.app");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

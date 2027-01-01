@@ -170,7 +170,16 @@ footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--m
 .get-note { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--card-2); border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 8px; color: var(--text); font-size: 14px; line-height: 22px; }
 .get-note strong { color: var(--primary); }
 
-/* Hero: Get and Watch buttons side by side */
-.hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-.hero-button-secondary { cursor: pointer; font-size: 0.9rem ;margin-top: 3rem; width : 15rem; height : 4rem; border-radius: 0.5rem;background-color: var(--card); border : 1px solid; transition: 0.3s; }
-.hero-button-secondary:hover { background-color: var(--raised); }
+
+/* Header: back link sits beside the logo; per-release links */
+.header-left { display: flex; align-items: center; gap: 1.5rem; }
+.release-links { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; margin-top: 0.25rem; }
+.release-links .inline-link { align-self: auto; }
+
+/* Release notes page: grid of cards separated by rules, no boxes */
+.notes .section-header { margin-bottom: 2.5rem; }
+#release-status { margin-bottom: 1.5rem; }
+.release-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem 2rem; padding-bottom: 3rem; }
+.release-card { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.release-card h3 { color: var(--text); }
+.notes h1 { margin-bottom: 0.5rem; }
